@@ -6,6 +6,7 @@ import path from 'node:path'
 import { cwd, env, platform } from 'node:process'
 import { getBabelOutputPlugin } from '@rollup/plugin-babel'
 import commonjs from '@rollup/plugin-commonjs'
+import json from '@rollup/plugin-json'
 import resolve from '@rollup/plugin-node-resolve'
 import terser from '@rollup/plugin-terser'
 import typescript from '@rollup/plugin-typescript'
@@ -52,6 +53,7 @@ export async function compile_project(options?: IOptions) {
     // 公共插件, 每个产物都会执行
     // 插件从前到后执行, 顺序调换, 最终会产生差异
     plugins: [
+      plugin_json(),
       plugin_node_resolve(),
       plugin_common_js(),
       plugin_ts(),
@@ -68,6 +70,7 @@ export async function compile_project(options?: IOptions) {
       file: 'out/main.js',
       format: 'esm', // 编译为 es 模块，可以做到 0 添加，其他模块类型都会注入一些模块代码
       strict: false,
+      inlineDynamicImports: true, // 取消代码拆分，所有代码打包到一个文件
       plugins: [], // 每个产物单独的插件
     },
   } satisfies RollupOptions
@@ -215,6 +218,10 @@ function plugin_terser() {
   })
 }
 
+function plugin_json() {
+  return json()
+}
+
 /** ES6 转 ES5 */
 function plugin_babel() {
   return getBabelOutputPlugin({
@@ -241,6 +248,7 @@ function plugin_common_js() {
 /** 支持解析 node_modules */
 function plugin_node_resolve() {
   return resolve({
+    preferBuiltins: false, // 不优先使用 Node 内置模块
     extensions: [
       '.js',
       '.mjs',

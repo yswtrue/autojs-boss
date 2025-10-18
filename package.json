@@ -17,6 +17,8 @@
     "update-git-hooks": "npx simple-git-hooks"
   },
   "dependencies": {
+    "framework7": "^8.3.4",
+    "framework7-react": "^8.3.4",
     "lodash.clonedeep": "^4.5.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
@@ -28,10 +30,12 @@
     "@inquirer/prompts": "^7.4.0",
     "@rollup/plugin-babel": "^6.0.4",
     "@rollup/plugin-commonjs": "^28.0.3",
+    "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@rollup/plugin-terser": "^0.4.4",
     "@rollup/plugin-typescript": "^12.1.2",
     "@types/archiver": "^6.0.3",
+    "@types/axios": "^0.14.4",
     "@types/lodash.clonedeep": "^4.5.9",
     "@types/node": "^22.13.13",
     "@types/react": "^19.0.12",
